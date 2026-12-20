@@ -28,9 +28,13 @@ npm run dev:backend       # http://localhost:8080/api/v1/health
 npm run check             # lint + tipos + tests + build
 ```
 
-Base de datos (a partir de CU01):
+Base de datos: sin `DATABASE_URL`, el backend usa PGlite (PostgreSQL en WASM) guardado en `backend/.data/`, así que en desarrollo no hace falta Docker. Las migraciones y los datos base (ingredientes, tags y la colección base de `backend/seed/official-recipes.json`) se aplican solos al arrancar.
+
+Para probar con PostgreSQL real:
 
 ```bash
-cp .env.example .env      # completá DB_PASSWORD
+cp .env.example .env      # completá DB_PASSWORD y DATABASE_URL
 docker compose up -d      # PostgreSQL 16
 ```
+
+En desarrollo `vite` manda `/api` al backend (mismo origen), así funciona la cookie de sesión.

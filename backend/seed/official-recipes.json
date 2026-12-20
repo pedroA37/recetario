@@ -1,0 +1,100 @@
+{
+  "cookbook": { "id": "0f1c1a5e-0000-4000-8000-00000000c0de", "name": "Colección base" },
+  "sections": [
+    { "id": "0f1c1a5e-0000-4000-8000-0000000005a1", "name": "Salsas", "position": 0 },
+    { "id": "0f1c1a5e-0000-4000-8000-0000000005a2", "name": "Postres", "position": 1 }
+  ],
+  "recipes": [
+    {
+      "id": "0f1c1a5e-0000-4000-8000-00000000a001",
+      "section": "Salsas",
+      "name": "Chimichurri",
+      "servings": null,
+      "yield": { "quantity": 250, "unit": "ml" },
+      "difficulty": "EASY",
+      "costLevel": 1,
+      "tags": ["dish-salsa", "cuisine-argentina", "occasion-para-compartir", "diet-vegana"],
+      "story": "La salsa infaltable del asado. Mejor si se hace el día anterior.",
+      "ingredients": [
+        { "key": "perejil", "name": "Perejil", "amount": 1, "unit": "CUP", "note": "picado fino" },
+        { "key": "ajo", "name": "Ajo", "amount": 3, "unit": "UNIT", "note": "dientes" },
+        { "key": "oregano", "name": "Orégano", "amount": 1, "unit": "TBSP" },
+        { "key": "pimenton", "name": "Pimentón", "amount": 1, "unit": "TSP" },
+        { "key": "sal", "name": "Sal", "amount": null, "unit": "TO_TASTE" },
+        { "key": "vinagre", "name": "Vinagre", "amount": 60, "unit": "ML" },
+        { "key": "agua", "name": "Agua", "amount": 60, "unit": "ML", "note": "caliente, con la sal disuelta" },
+        { "key": "aceite", "name": "Aceite", "amount": 120, "unit": "ML" }
+      ],
+      "steps": [
+        { "text": "Disolver la sal en el agua caliente.", "type": "PREP", "min": 2, "ingredients": ["sal", "agua"] },
+        { "text": "Picar el ajo bien chiquito y mezclarlo con el perejil, el orégano y el pimentón.", "type": "PREP", "min": 10, "ingredients": ["ajo", "perejil", "oregano", "pimenton"] },
+        { "text": "Agregar la salmuera, el vinagre y el aceite. Mezclar.", "type": "PREP", "min": 2, "ingredients": ["vinagre", "aceite"] },
+        { "text": "Dejar reposar en la heladera al menos 2 horas (mejor de un día para el otro) para que se integren los sabores.", "type": "WAIT", "min": 120 }
+      ],
+      "tips": [
+        { "type": "STORAGE", "text": "En frasco cerrado, en la heladera, dura hasta 2 semanas." },
+        { "type": "AUTHOR", "text": "Si se usa orégano seco, hidratarlo antes en la salmuera caliente." }
+      ]
+    },
+    {
+      "id": "0f1c1a5e-0000-4000-8000-00000000a002",
+      "section": "Salsas",
+      "name": "Salsa de tomate básica",
+      "servings": 4,
+      "difficulty": "EASY",
+      "costLevel": 1,
+      "tags": ["dish-salsa", "cuisine-italiana", "occasion-todos-los-dias", "diet-vegetariana"],
+      "story": null,
+      "ingredients": [
+        { "key": "aceite", "name": "Aceite de oliva", "amount": 2, "unit": "TBSP" },
+        { "key": "cebolla", "name": "Cebolla", "amount": 1, "unit": "UNIT", "note": "picada" },
+        { "key": "ajo", "name": "Ajo", "amount": 2, "unit": "UNIT", "note": "dientes" },
+        { "key": "pure", "name": "Puré de tomate", "amount": 520, "unit": "G" },
+        { "key": "oregano", "name": "Orégano", "amount": 1, "unit": "TSP" },
+        { "key": "albahaca", "name": "Albahaca", "amount": null, "unit": "TO_TASTE" },
+        { "key": "azucar", "name": "Azúcar", "amount": 1, "unit": "PINCH", "note": "para cortar la acidez" },
+        { "key": "sal", "name": "Sal", "amount": null, "unit": "TO_TASTE" }
+      ],
+      "steps": [
+        { "text": "Rehogar la cebolla en el aceite a fuego medio hasta que esté transparente.", "type": "PREP", "min": 8, "max": 10, "ingredients": ["aceite", "cebolla"] },
+        { "text": "Sumar el ajo y cocinar 1 minuto sin que se queme.", "type": "PREP", "min": 1, "ingredients": ["ajo"] },
+        { "text": "Agregar el puré, el orégano, el azúcar y la sal.", "type": "PREP", "min": 2, "ingredients": ["pure", "oregano", "azucar", "sal"] },
+        { "text": "Cocinar tapado a fuego bajo, revolviendo de vez en cuando.", "type": "WAIT", "min": 20, "max": 30 },
+        { "text": "Apagar y agregar albahaca fresca.", "type": "PREP", "min": 1, "ingredients": ["albahaca"] }
+      ],
+      "tips": [
+        { "type": "STORAGE", "text": "Se puede freezar en porciones hasta 3 meses." },
+        { "type": "SUBSTITUTION", "text": "Con un poco de morrón rehogado queda más dulce." }
+      ]
+    },
+    {
+      "id": "0f1c1a5e-0000-4000-8000-00000000a003",
+      "section": "Postres",
+      "name": "Flan casero",
+      "servings": 6,
+      "difficulty": "MEDIUM",
+      "costLevel": 2,
+      "mold": { "shape": "ROUND", "diameterCm": 20 },
+      "tags": ["dish-postre", "cuisine-argentina", "occasion-fiestas", "diet-vegetariana", "diet-sin-tacc"],
+      "story": "El de siempre, con dulce de leche o crema.",
+      "ingredients": [
+        { "key": "azucarCaramelo", "name": "Azúcar", "amount": 100, "unit": "G", "note": "para el caramelo" },
+        { "key": "huevo", "name": "Huevo", "amount": 5, "unit": "UNIT" },
+        { "key": "azucar", "name": "Azúcar", "amount": 150, "unit": "G" },
+        { "key": "leche", "name": "Leche", "amount": 1, "unit": "L" },
+        { "key": "vainilla", "name": "Esencia de vainilla", "amount": 1, "unit": "TSP" }
+      ],
+      "steps": [
+        { "text": "Hacer un caramelo con el azúcar en la flanera, a fuego bajo, y cubrir las paredes.", "type": "PREP", "min": 10, "ingredients": ["azucarCaramelo"] },
+        { "text": "Batir apenas los huevos con el azúcar y la vainilla, sin hacer espuma.", "type": "PREP", "min": 5, "ingredients": ["huevo", "azucar", "vainilla"] },
+        { "text": "Agregar la leche tibia de a poco, colar y volcar en la flanera.", "type": "PREP", "min": 5, "ingredients": ["leche"] },
+        { "text": "Cocinar a baño María en horno moderado (160 °C) hasta que al pinchar salga limpio.", "type": "WAIT", "min": 50, "max": 60 },
+        { "text": "Enfriar y llevar a la heladera antes de desmoldar.", "type": "WAIT", "min": 240 }
+      ],
+      "tips": [
+        { "type": "AUTHOR", "text": "Si hace burbujas, el horno estaba muy fuerte." },
+        { "type": "STORAGE", "text": "En la heladera, tapado, hasta 4 días." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+/* Modo cocina (Stitch 7, 8, 9): pantalla completa, letra grande, botones al alcance del pulgar. */
+.page {
+  min-height: 100dvh;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--page-margin) var(--space-sm);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.headerText {
+  flex: 1;
+  min-width: 0;
+}
+
+.recipeName {
+  margin: 0;
+  font: var(--text-body-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepOf {
+  margin: 0;
+  font: var(--text-title);
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.progress > div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+  transition: width var(--ease-enter);
+}
+
+.wakeLock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: auto;
+  font: var(--text-label-sm);
+  color: var(--color-text-muted);
+}
+
+.wakeLockWarn {
+  flex: 1;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--page-margin);
+}
+
+.title {
+  margin: 0;
+  font: var(--text-display);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Texto del paso: muy grande para leer a un metro */
+.stepText {
+  margin: 0;
+  font: var(--text-cooking-step);
+  font-size: calc(1.625rem * var(--cooking-scale, 1));
+}
+
+.label {
+  margin: 0 0 var(--space-sm);
+  font: var(--text-label-sm);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.label span {
+  text-transform: none;
+}
+
+/* "Preparar todo": lista grande para tachar */
+.checks {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 56px;
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  font: var(--text-title);
+  font-weight: 400;
+  font-size: 1.125rem;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.check:first-child {
+  border-top: none;
+}
+
+.check input,
+.chip input {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.checked span {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* Ingredientes del paso: chips tocables */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--touch-min);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 999px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  font: var(--text-body-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.chip input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.runningNote {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--color-accent-container);
+  color: var(--color-on-accent-container);
+  font: var(--text-label-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.finishedActions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Barra fija inferior: timers + Anterior / Siguiente */
+.footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--page-margin) calc(var(--space-md) + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer:empty {
+  display: none;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.navSingle {
+  display: grid;
+}
+
+.nav button,
+.navSingle button {
+  min-height: 52px;
+}
+
+.timers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-right: var(--space-xs);
+  border-radius: var(--radius);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.timerMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--touch-min);
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.timerText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.timerLabel {
+  font: var(--text-label-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timerStatus {
+  font: var(--text-label-sm);
+}
+
+.clock {
+  font: var(--text-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.timerAction {
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: var(--text-label-sm);
+  cursor: pointer;
+}
+
+.timerPaused {
+  opacity: 0.8;
+}
+
+/* Mínimo alcanzado: "Fijate cómo va" (oliva) */
+.timerSoft {
+  background: var(--color-accent-container);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent-container);
+}
+
+.timerSoft svg {
+  color: var(--color-accent);
+}
+
+/* Terminado: suena (terracota lleno) */
+.timerDone {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.timerDone .timerAction {
+  border-color: transparent;
+}

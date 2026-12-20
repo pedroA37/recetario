@@ -9,8 +9,9 @@ coverage/
 playwright-report/
 test-results/
 
-# Landing generada
-landing/dist/
+# Base local de desarrollo (PGlite)
+.data/
+
 
 # Entorno y secretos
 .env
@@ -22,3 +23,6 @@ landing/dist/
 .vscode/
 *.iml
 .DS_Store
+
+# Exportaciones de diseño (Stitch)
+stitch_*.zip

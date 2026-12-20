@@ -1,0 +1,73 @@
+.page {
+  padding: var(--space-lg) var(--page-margin) var(--space-section);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.header h1 {
+  margin: 0;
+  font: var(--text-headline-lg);
+  flex: 1;
+  min-width: 0;
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font: var(--text-body-sm);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-lg);
+}
+
+.paper {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.sectionTitle {
+  font: var(--text-headline-md);
+  margin: var(--space-xl) 0 var(--space-md);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Barra de acción fija abajo, sobre la navegación inferior */
+.stickyBar {
+  position: sticky;
+  bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-xl) calc(-1 * var(--page-margin)) 0;
+  padding: var(--space-md) var(--page-margin);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+/* En pantallas sin navegación inferior (vista pública de un link). */
+.stickyBarBottom {
+  composes: stickyBar;
+  bottom: env(safe-area-inset-bottom);
+}
+
+.card > .sectionTitle:first-child {
+  margin-top: 0;
+}

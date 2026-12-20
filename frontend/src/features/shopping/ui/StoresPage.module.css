@@ -1,0 +1,60 @@
+.empty {
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.store {
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.storeHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.storeHeader input {
+  flex: 1;
+  min-width: 0;
+}
+
+.rotate svg {
+  transform: rotate(90deg);
+}
+
+.label {
+  margin: var(--space-md) 0 var(--space-xs);
+  font: var(--text-label-sm);
+  color: var(--color-text-muted);
+}
+
+.order {
+  list-style: none;
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+}
+
+.order li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.order li span {
+  flex: 1;
+  font: var(--text-label-sm);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}

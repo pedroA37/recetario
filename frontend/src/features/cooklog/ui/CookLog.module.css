@@ -1,0 +1,119 @@
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.question {
+  margin: 0 0 var(--space-lg);
+  font: var(--text-display);
+}
+
+.hearts {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.heart {
+  width: var(--touch-min);
+  height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.heartOn {
+  background: var(--color-primary-container);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.private {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-lg);
+  font: var(--text-body-sm);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.history h2 {
+  margin: var(--space-xl) 0 var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  font: var(--text-headline-md);
+}
+
+.empty {
+  margin: 0;
+  font: var(--text-body-sm);
+  color: var(--color-text-muted);
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.entry p {
+  margin: 0;
+  font: var(--text-body-sm);
+}
+
+.entryHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.date {
+  flex: 1;
+  font: var(--text-label-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.smallHearts {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.on {
+  color: var(--color-primary);
+}
+
+.off {
+  color: var(--color-text-muted);
+  opacity: 0.4;
+}
+
+.remove {
+  width: 40px;
+  height: 40px;
+}
+
+.next {
+  color: var(--color-text-muted);
+}

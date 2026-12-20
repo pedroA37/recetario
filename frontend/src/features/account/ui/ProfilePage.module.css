@@ -1,0 +1,172 @@
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.identity h1 {
+  margin: var(--space-sm) 0 0;
+  font: var(--text-headline-lg);
+}
+
+.identity p {
+  margin: 0;
+  font: var(--text-body-sm);
+  color: var(--color-text-muted);
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font: var(--text-headline-md);
+}
+
+.anonymous {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.anonymous h1 {
+  margin: 0 0 var(--space-sm);
+  font: var(--text-headline-md);
+}
+
+.anonymous p {
+  margin: 0 0 var(--space-md);
+  font: var(--text-body-sm);
+}
+
+.authButtons {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.card {
+  margin-bottom: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.card h2 {
+  margin: 0 0 var(--space-xs);
+  font: var(--text-headline-md);
+}
+
+.consent {
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  background: var(--color-warning-container);
+  border: 2px solid var(--color-warning-border);
+  border-radius: var(--radius);
+  color: var(--color-on-warning-container);
+}
+
+.consent h3 {
+  margin: 0 0 var(--space-xs);
+  font: var(--text-title);
+}
+
+.consent p {
+  margin: 0 0 var(--space-md);
+}
+
+.consentActions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.allergens {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: var(--space-sm) 0;
+}
+
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  padding: var(--space-xs);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.segmented button {
+  min-height: var(--touch-min);
+  padding: 0 var(--space-xs);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  font: var(--text-label-sm);
+  cursor: pointer;
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-lg) 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 56px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background: none;
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.links > :first-child {
+  border-top: 0;
+}
+
+.row span {
+  flex: 1;
+}
+
+.row svg:first-child {
+  color: var(--color-primary);
+}
+
+.row svg:last-child:not(:first-child) {
+  color: var(--color-text-muted);
+}
+
+.row:hover {
+  background: var(--color-surface-alt);
+}

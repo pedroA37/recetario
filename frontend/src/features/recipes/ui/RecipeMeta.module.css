@@ -1,0 +1,21 @@
+.cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.on {
+  color: var(--color-primary);
+}
+
+.off {
+  color: var(--color-text-muted);
+  opacity: 0.35;
+}
+
+.noPhoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-alt);
+}

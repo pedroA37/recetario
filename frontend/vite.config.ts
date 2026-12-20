@@ -7,6 +7,10 @@ const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   base,
+  // En desarrollo el backend queda en el mismo origen: la cookie del refresh token es SameSite=Strict.
+  server: { proxy: { '/api': 'http://localhost:8080' } },
+  // pdfmake (~850 kB) y docx se cargan aparte, solo al exportar (import dinámico).
+  build: { chunkSizeWarningLimit: 900 },
   plugins: [
     react(),
     VitePWA({
@@ -18,7 +22,7 @@ export default defineConfig({
         short_name: 'Recetario',
         description: 'Tu recetario privado: recetas, modo cocina con timers y lista de compras. Funciona sin internet.',
         lang: 'es-AR',
-        start_url: './recetas',
+        start_url: './recetas/',
         scope: './',
         display: 'standalone',
         orientation: 'portrait',
@@ -32,7 +36,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,woff}'],
       },
     }),
   ],

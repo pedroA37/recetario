@@ -1,9 +1,21 @@
-// Dominio compartido entre frontend y backend: lógica pura en TypeScript,
-// sin React, sin Dexie, sin Fastify y sin acceso a red ni base de datos.
-// Acá viven tiempos, parser, escalado y lista de compras (ver ESPECIFICACION.md §3.2).
-
-export const UNITS = ['G', 'KG', 'ML', 'L', 'UNIT', 'TBSP', 'TSP', 'CUP', 'PINCH', 'TO_TASTE'] as const;
-export type Unit = (typeof UNITS)[number];
-
-export const ALLERGENS = ['GLUTEN', 'DAIRY', 'EGG', 'TREE_NUTS', 'PEANUT', 'SOY', 'FISH', 'SHELLFISH', 'SESAME'] as const;
-export type Allergen = (typeof ALLERGENS)[number];
+// Dominio compartido entre frontend y backend: lógica pura, sin React, Dexie, Fastify, red ni base.
+export * from './shared/text.ts';
+export * from './shared/units.ts';
+export * from './ingredients/ingredient.ts';
+export * from './ingredients/baseCatalog.ts';
+export * from './recipes/recipe.ts';
+export * from './recipes/times.ts';
+export * from './recipes/validation.ts';
+export * from './recipes/composite.ts';
+export * from './recipes/tags.ts';
+export * from './recipes/search.ts';
+export * from './parsing/ingredientLineParser.ts';
+export * from './parsing/stepLineParser.ts';
+export * from './parsing/recipeTextParser.ts';
+export * from './parsing/recipeDraftBuilder.ts';
+export * from './scaling/quantityMath.ts';
+export * from './scaling/scalingStrategy.ts';
+export * from './scaling/scaleRecipe.ts';
+export * from './recipes/filters.ts';
+export * from './recipes/copy.ts';
+export * from './shopping/shoppingList.ts';

@@ -1,0 +1,37 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(43 36 32 / 0.45);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+
+.dialog {
+  width: 100%;
+  max-width: 32rem;
+  background: var(--color-bg);
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.body {
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.actions > div > button,
+.actions > button {
+  width: 100%;
+}

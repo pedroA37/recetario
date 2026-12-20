@@ -950,7 +950,7 @@ Base: `/api/v1`. JSON. Autenticación con `Authorization: Bearer <access>` salvo
 - **Primero celular:** diseño para 360 × 740 px, una mano, navegación inferior con 4 secciones: **Recetas**, **Cocinar** (última receta en curso), **Compras**, **Perfil**.
 - Botones de 48 px de alto mínimo; textos base 16 px escalables; contraste WCAG AA.
 - Pantallas: Inicio/Recetario, Ficha de receta, Formulario de receta, Pegar texto, Dictado guiado, Revisión de importación, Modo cocina, Escalar, Bitácora, Lista de compras, Mis comercios, Compartir, Colaboradores, Colección base, Perfil, Login/Registro, Vista pública de link, Instalá la app.
-- **Landing de instalación** (ruta `/`, feature `install`): presenta la app y la instala en el celular o la computadora. Si el navegador ofrece el diálogo nativo (`beforeinstallprompt`: Chrome, Edge, Samsung Internet; Android y escritorio) muestra el botón "Instalar Recetario". Si no, muestra instrucciones según el dispositivo: iPhone/iPad (Compartir → Agregar a inicio), Safari en Mac (Archivo → Agregar al Dock), Android (menú ⋮ → Instalar app), Chrome/Edge de escritorio (ícono de instalar en la barra de direcciones) o, si el navegador no permite instalar (Firefox de escritorio), sugiere Chrome o Edge. Si la app ya está instalada, ofrece "Abrir mi recetario". Siempre hay un botón "Usar en el navegador". La app instalada arranca en `/recetas` (`start_url` del manifiesto), no en la landing.
+- **Landing de instalación** (ruta `/`, feature `install`): presenta la app y la instala en el celular o la computadora. Si el navegador ofrece el diálogo nativo (`beforeinstallprompt`: Chrome, Edge, Samsung Internet; Android y escritorio) muestra el botón "Instalar Recetario". Si no, muestra instrucciones según el dispositivo: iPhone/iPad (Compartir → Agregar a inicio), Safari en Mac (Archivo → Agregar al Dock), Android (menú ⋮ → Instalar app), Chrome/Edge de escritorio (ícono de instalar en la barra de direcciones) o, si el navegador no permite instalar (Firefox de escritorio), sugiere Chrome o Edge. Si la app ya está instalada, ofrece "Abrir mi recetario". Siempre hay un botón "Usar en el navegador". La app instalada arranca en `/recetas/` (`start_url` del manifiesto), no en la landing.
 - Textos en español rioplatense con voseo ("Guardá", "Elegí"), todos en `frontend/src/i18n/es-AR.ts`.
 - Aviso fijo en la ficha: "La información de alérgenos depende de lo que cargó el autor. Revisá siempre las etiquetas."
 - Estilos de exportación: **rústico** (serif, terracota y oliva, textura de papel), **minimalista** (sans serif, blanco y negro con un acento), **hogareño** (títulos manuscritos, crema y pasteles).
@@ -987,3 +987,35 @@ Los casos de tiempos, parser, escalado, conversión, Composite y lista de compra
 6. Dependencias nuevas, cambios de stack, de estructura o de modelo de datos: preguntá antes.
 7. Prohibido: funciones fuera de este documento, IA, videos, desactivar lint o tests, borrar tests para que pasen, editar migraciones aplicadas (siempre una nueva), `any` en TypeScript, secretos en el código.
 8. Si algo es ambiguo o este documento tiene un error, frená y preguntá con 2 opciones.
+
+---
+
+## 13. Decisiones tomadas durante la implementación
+
+Registro de lo que la especificación no fijaba o que se ajustó al implementar.
+
+| Tema | Decisión |
+|---|---|
+| Recuperar contraseña | Token firmado (JWT de 1 h) atado a la huella del hash de la contraseña actual: sirve una sola vez y no necesita tabla nueva. |
+| Refresh token | Rotación en cada uso; si llega uno ya revocado (reuso), se revocan todos los del usuario. |
+| Tags | Lista fija en `@recetario/domain` con id estable de texto (`dish-postre`), igual en frontend y backend. |
+| Catálogo global | Ingredientes base en `@recetario/domain` con UUID v5 fijos; el backend los siembra al arrancar. |
+| Unidad de sincronización | La receta completa (pasos, ingredientes, tags, consejos) viaja como un solo agregado. |
+| Cola offline | Compacta: a lo sumo un comando pendiente por entidad, con la versión base original (evita conflictos falsos al editar dos veces sin señal). |
+| Borrados remotos | `GET /cookbooks/{id}/recipes` devuelve también `ids` vigentes; el celular borra lo que ya no está. |
+| Modo local → cuenta | Al registrarse se usa el mismo ID del recetario local; al ingresar en otro dispositivo, las recetas locales se mueven al recetario de la cuenta. |
+| Redondeos sin especificar | kg y l a centésimos; pizcas como unidades (medias, mínimo 0,5). |
+| Recetas base en escalado y compras | Si el renglón está en unidades, multiplica las tandas; si la base tiene rinde en la misma unidad, cantidad ÷ rinde; si no, 1 tanda. |
+| Pasos con varias duraciones | El parser las suma ("Batir 2 min y luego 3 min" = 5 min). |
+| Encabezados del parser | Además de los de §6 se aceptan "Modo de preparación" e "Instrucciones". |
+| Base de datos en desarrollo y tests | PGlite (PostgreSQL real en WASM); en producción PostgreSQL vía `DATABASE_URL`. |
+| Fotos | `POST /photos` valida el tipo real por bytes, re-codifica a WebP (máx. 1600 px) con `sharp` —eso descarta EXIF y ubicación GPS— y guarda en la base (`bytea`), así no hace falta un disco ni un servicio aparte. `GET /photos/{id}` es público (las `<img>` no mandan token; el ID es un UUID aleatorio). Subir requiere cuenta y conexión: no hay cola offline de fotos. |
+| Datos personales y secciones | Viajan por la misma `POST /sync` (entidades `SECTION`, `PROFILE`, `COOK_LOG`, `SHOPPING_LIST`, `STORES`, `SHORTCUT`) en vez de endpoints REST sueltos: una sola cola offline e idempotencia para todo. Se bajan con `GET /me/data`. Las listas tienen versión; el resto gana el último cambio. Los comercios se mandan enteros (con su orden). |
+| Colección base | El recetario oficial aparece en `GET /cookbooks` como lector para todos: se sincroniza como cualquier otro y funciona sin internet. Se carga al arrancar desde `backend/seed/official-recipes.json`; es idempotente y no pisa recetas ya cargadas (para cambiar una, nuevo ID). |
+| Ingredientes en recetarios compartidos | Un colaborador ve y puede usar los ingredientes propios del dueño que ya están en recetas de ese recetario (alérgenos y edición). |
+| Compartir por link | Lo puede crear quien puede editar el recetario. Si esa persona pierde el permiso, el link deja de andar. Al guardar una copia desde un link se copian también las recetas base y los ingredientes propios de la otra persona (como propios, con ID nuevo), sin "Basada en" porque la original no es visible. |
+| Invitaciones | El token viaja solo en el email (se guarda el hash). El dueño también recibe el link para mandarlo por WhatsApp: solo sirve con la cuenta del email invitado. |
+| Respaldo (CU20) | Se hace en el celular (export/import de lo que hay en Dexie) en vez de `GET/POST /backup`: funciona sin internet y sin cuenta; lo importado entra por la cola de sincronización como copias con ID nuevo. |
+| Importar desde link | Si la página no trae tiempos por paso, `prepTime` se asigna al primer paso y `cookTime` al último. La foto se baja con la misma protección SSRF y se guarda como foto propia. Solo puertos 80/443. |
+| Lista sin comercios | Si el usuario no cargó comercios, la lista se agrupa por categoría en el orden típico del súper. |
+

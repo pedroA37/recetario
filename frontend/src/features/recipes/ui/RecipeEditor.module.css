@@ -1,0 +1,184 @@
+/* Editor de receta (Stitch 2 y 5): bloques plegables en tarjetas. */
+.block {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-md);
+}
+
+.block > summary {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-lg);
+  font: var(--text-headline-md);
+  cursor: pointer;
+  list-style: none;
+}
+
+.block > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Chevron (expand_more) dibujado con máscara para no depender de un ícono en el HTML */
+.block > summary::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background: var(--color-text-muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform var(--ease-state);
+}
+
+.block[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.blockBody {
+  padding: var(--space-xs) var(--space-lg) var(--space-lg);
+}
+
+.times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  margin: 0 0 var(--space-lg);
+  border-radius: var(--radius);
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  font: var(--text-body-sm);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.times span:last-child {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.item {
+  padding: var(--space-md);
+  margin-bottom: var(--space-sm);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.item :global(label) {
+  margin-bottom: var(--space-sm);
+}
+
+/* Renglón dudoso: amarillo suave (Stitch 5) */
+.uncertain {
+  background: var(--color-warning-container);
+  border-color: var(--color-warning-border);
+}
+
+.uncertainLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font: var(--text-label-sm);
+  color: var(--color-on-warning-container);
+  margin: 0 0 var(--space-sm);
+}
+
+.amount {
+  flex: 0 0 5.5rem !important;
+}
+
+.unit {
+  flex: 0 0 7rem !important;
+}
+
+.itemActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  font: var(--text-label-sm);
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  min-height: var(--touch-min);
+  padding: 0 var(--space-xs);
+  cursor: pointer;
+}
+
+.removeButton {
+  composes: linkButton;
+  color: var(--color-error);
+}
+
+.addButton {
+  margin-top: var(--space-sm);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.chip {
+  min-height: 40px;
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: var(--text-body-sm);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: var(--color-accent-container);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent-container);
+  font: var(--text-label-sm);
+}
+
+.tagGroup {
+  margin: 0 0 var(--space-xs);
+  font: var(--text-label-sm);
+  color: var(--color-text-muted);
+}
+
+.stepIngredients summary {
+  min-height: var(--touch-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font: var(--text-label-sm);
+  color: var(--color-primary-dark);
+}
+
+/* Tipo de paso: Preparación / Espera como selector de dos opciones (Stitch 2) */
+.stepTypeRow {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.photoPreview {
+  width: 100%;
+  max-height: 14rem;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+}
+
+.photoActions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}

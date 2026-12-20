@@ -1,0 +1,24 @@
+# Dependencias y builds
+node_modules/
+dist/
+dev-dist/
+build/
+target/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Landing generada
+landing/dist/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Editores y SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
